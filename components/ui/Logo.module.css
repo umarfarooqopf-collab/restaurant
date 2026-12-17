@@ -1,0 +1,14 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.img {
+  height: 44px;
+  width: auto;
+}
+
+.onDark .img {
+  height: 52px;
+}

@@ -1,0 +1,126 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  /* Solid background on purpose: backdrop-filter would trap the fixed mobile menu inside the header. */
+  background: var(--color-background);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  min-height: 76px;
+}
+
+.nav {
+  margin-left: auto;
+}
+
+.navList {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navLink {
+  display: block;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.navLink:hover {
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+}
+
+.navLink[aria-current="page"] {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.cta {
+  padding: 0.65rem 1.25rem;
+}
+
+.toggle,
+.mobileExtras {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .inner {
+    justify-content: space-between;
+    min-height: 68px;
+  }
+
+  .inner .cta {
+    display: none;
+  }
+
+  .toggle {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .nav {
+    position: fixed;
+    inset: 68px 0 0 0;
+    display: none;
+    flex-direction: column;
+    gap: 2rem;
+    margin: 0;
+    padding: 1.5rem 1.25rem 2rem;
+    background: var(--color-background);
+    overflow-y: auto;
+  }
+
+  .navOpen {
+    display: flex;
+  }
+
+  .navList {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .navLink {
+    padding: 1rem 0.25rem;
+    border-radius: 0;
+    border-bottom: 1px solid var(--color-border);
+    font-family: var(--font-display), Georgia, serif;
+    font-size: 1.6rem;
+  }
+
+  .navLink:hover {
+    background: none;
+  }
+
+  .mobileExtras {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .mobilePhone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--color-muted);
+  }
+}
